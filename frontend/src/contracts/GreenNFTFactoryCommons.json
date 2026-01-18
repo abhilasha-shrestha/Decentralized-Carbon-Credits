@@ -1,0 +1,798 @@
+{
+  "contractName": "GreenNFTFactoryCommons",
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "projectId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "claimId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "co2Reductions",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "referenceDocument",
+          "type": "string"
+        }
+      ],
+      "name": "ClaimAudited",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "projectId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "claimId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "contract GreenNFT",
+          "name": "greenNFT",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "carbonCredits",
+          "type": "uint256"
+        }
+      ],
+      "name": "GreenNFTCreated",
+      "type": "event"
+    }
+  ],
+  "metadata": "{\"compiler\":{\"version\":\"0.6.12+commit.27d51765\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"projectId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"claimId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"co2Reductions\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"referenceDocument\",\"type\":\"string\"}],\"name\":\"ClaimAudited\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"projectId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"claimId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"contract GreenNFT\",\"name\":\"greenNFT\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"carbonCredits\",\"type\":\"uint256\"}],\"name\":\"GreenNFTCreated\",\"type\":\"event\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"events\":{\"ClaimAudited(uint256,uint256,uint256,string)\":{\"notice\":\"--------------------------- Events ---------------------------\"}},\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"project:/contracts/commons/GreenNFTFactoryCommons.sol\":\"GreenNFTFactoryCommons\"},\"evmVersion\":\"istanbul\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/introspection/ERC165.sol\":{\"keccak256\":\"0x24141d2f6b98d4cb77a8936eae8cbaad2e261d9062bdc08036096f4550092501\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://b710eb003944777135f027500a5a57b479fe857849f5f467c1ef9687401e3c95\",\"dweb:/ipfs/QmcELzi6KRzAs3DXwxdsoKWRJ13KSeipKQsJgD3unctdZM\"]},\"@openzeppelin/contracts/introspection/IERC165.sol\":{\"keccak256\":\"0xf70bc25d981e4ec9673a995ad2995d5d493ea188d3d8f388bba9c227ce09fb82\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://bd970f51e3a77790c2f02b5b1759827c3b897c3d98c407b3631e8af32e3dc93c\",\"dweb:/ipfs/QmPF85Amgbqjk3SNZKsPCsqCw8JfwYEPMnnhvMJUyX58je\"]},\"@openzeppelin/contracts/math/SafeMath.sol\":{\"keccak256\":\"0xcc78a17dd88fa5a2edc60c8489e2f405c0913b377216a5b26b35656b2d0dab52\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://526dc85e1f9b9b45830e202568d267d93dde7a4fcccf4ad7798dadcd92304d3c\",\"dweb:/ipfs/QmaoXMB972J3cSDLtBq3xBo4jLwqD2uzXTwujtSPqkYVhR\"]},\"@openzeppelin/contracts/token/ERC721/ERC721.sol\":{\"keccak256\":\"0x118ed7540f56b21ff92e21ebaa73584048e98d2ac04ca67571329bb8dbd9032f\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://da2918b7aff73dd51d41bfcfa548f81eb50531b8353500fdbdacf297076db070\",\"dweb:/ipfs/Qmb8ixAs1vBjZRowQNuNg6bRf2NZmgZ1JTBxmQS14PHpcL\"]},\"@openzeppelin/contracts/token/ERC721/IERC721.sol\":{\"keccak256\":\"0x2d99a0deb6648c34fbc66d6ac4a2d64798d7a5321b45624f6736fadc63da1962\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://2dcdce5ede1e5e650d174ec0b35be7d47b6a50f30bc895ef0d9e59fb75052e45\",\"dweb:/ipfs/QmQ2XFsDLTYqfEdw7pYzHiGtFRY11yQm4b6ynYgKqDxeB8\"]},\"@openzeppelin/contracts/token/ERC721/IERC721Enumerable.sol\":{\"keccak256\":\"0xe6bd1b1218338b6f9fe17776f48623b4ac3d8a40405f74a44bc23c00abe2ca13\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://0c354c3f6e9c487759aa7869be4fba68e0b2efc777b514d289c4cbd3ff8f7e1a\",\"dweb:/ipfs/QmdF9LcSYVmiUCL7JxLEYmSLrjga6zJsujfi6sgEJD4M1z\"]},\"@openzeppelin/contracts/token/ERC721/IERC721Metadata.sol\":{\"keccak256\":\"0xccb917776f826ac6b68bd5a15a5f711e3967848a52ba11e6104d9a4f593314a7\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://430255ad2229ced6d880e61a67bdc6e48dbbaed8354a7c1fe918cd8b8714a886\",\"dweb:/ipfs/QmTHY56odzqEpEC6v6tafaWMYY7vmULw25q5XHJLCCAeox\"]},\"@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol\":{\"keccak256\":\"0x52146049d6709c870e8ddcd988b5155cb6c5d640cfcd8978aee52bc1ba2ec4eb\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://ada84513617b7c1b2f890b44503735abaec73a1acd030112a17aac7e6c66a4a1\",\"dweb:/ipfs/QmaiFwdio67iJrfjAdkMac24eJ5sS1qD7CZW6PhUU6KjiK\"]},\"@openzeppelin/contracts/utils/Address.sol\":{\"keccak256\":\"0x28911e614500ae7c607a432a709d35da25f3bc5ddc8bd12b278b66358070c0ea\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://256c8c8af5eb072bc473226ab2b2187149b8fc04f5f4a4820db22527f5ce8e3c\",\"dweb:/ipfs/QmRvi5BhnL7Rxf85KrJhwM6RRhukm4tzoctRdgQEheNyiN\"]},\"@openzeppelin/contracts/utils/Context.sol\":{\"keccak256\":\"0x8d3cb350f04ff49cfb10aef08d87f19dcbaecc8027b0bed12f3275cd12f38cf0\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://ded47ec7c96750f9bd04bbbc84f659992d4ba901cb7b532a52cd468272cf378f\",\"dweb:/ipfs/QmfBrGtQP7rZEqEg6Wz6jh2N2Kukpj1z5v3CGWmAqrzm96\"]},\"@openzeppelin/contracts/utils/EnumerableMap.sol\":{\"keccak256\":\"0x4b087f06b6670a131a5a14e53b1d2a5ef19c034cc5ec42eeebcf9554325744ad\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://f6a6af5d848334e40db419773f6360601e311ffc21c2e274f730b8c542da99fd\",\"dweb:/ipfs/QmfA24cxQ2g41ZWUuDF295dxDJ4xF1bSDYtC3EaLd7CzW8\"]},\"@openzeppelin/contracts/utils/EnumerableSet.sol\":{\"keccak256\":\"0x1562cd9922fbf739edfb979f506809e2743789cbde3177515542161c3d04b164\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://4580d57781513d98870d9738c7d39094336e0a70cdb90d68dad549c6ced466ec\",\"dweb:/ipfs/Qmf9YZzzRFuvMnav9dgmeRUpdYMMECiZX8w25sHWVbA18V\"]},\"@openzeppelin/contracts/utils/Strings.sol\":{\"keccak256\":\"0xa1e12f97981f1d0964b1c048978606a57127c56c438bab61cdfe269cad859a74\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://5eefac1760f524971e14aa3f3d79515a3d54fd28c1d3bdca0b36127da349b830\",\"dweb:/ipfs/QmUMzkyH3ytJX5gVPizQruNLhkKmuJb3nFqBDad4LPdg5U\"]},\"project:/contracts/GreenNFT.sol\":{\"keccak256\":\"0x8fef0d90cb638c1599fce86085462dbedc57551d0c48bf5126471adf28875706\",\"urls\":[\"bzz-raw://81bdece80c49c2ad1fe67c66a06fba2f8a6a5e8fcf12f291236529d6715e9bae\",\"dweb:/ipfs/QmYqGz2FMYL3MksHLEDPF58wwSGymWcbsnUsam9vsy8ghM\"]},\"project:/contracts/commons/GreenNFTFactoryCommons.sol\":{\"keccak256\":\"0x3020df2fc2fa2e95b20219a5db574b10e0457684bd0097af1ba82b862d97983d\",\"urls\":[\"bzz-raw://a1554984365b59375e952e56d524f37fb6edf1325f4c583af2f114ecf9061f7f\",\"dweb:/ipfs/Qmcdm5eoxKyW2M4NAoAvZtyLyow3v3HBH8xmYszRaPFFND\"]}},\"version\":1}",
+  "bytecode": "0x6080604052348015600f57600080fd5b50603f80601d6000396000f3fe6080604052600080fdfea26469706673582212201040a10714ab52c6c9160b02dc23ecd919f3a03e08e9a04ece8987e29fcc777764736f6c634300060c0033",
+  "deployedBytecode": "0x6080604052600080fdfea26469706673582212201040a10714ab52c6c9160b02dc23ecd919f3a03e08e9a04ece8987e29fcc777764736f6c634300060c0033",
+  "immutableReferences": {},
+  "sourceMap": "76:606:24:-:0;;;;;;;;;;;;;;;;;;;",
+  "deployedSourceMap": "76:606:24:-:0;;;;;",
+  "source": "pragma solidity 0.6.12;\r\n\r\nimport { GreenNFT } from \"../GreenNFT.sol\";\r\n\r\n\r\ncontract GreenNFTFactoryCommons {\r\n\r\n    ///---------------------------\r\n    /// Storages\r\n    ///---------------------------\r\n\r\n\r\n    ///---------------------------\r\n    /// Objects\r\n    ///---------------------------\r\n\r\n\r\n    ///---------------------------\r\n    /// Events\r\n    ///---------------------------\r\n    event ClaimAudited (\r\n        uint projectId, \r\n        uint claimId,\r\n        uint co2Reductions, \r\n        string referenceDocument\r\n    );\r\n\r\n    event GreenNFTCreated (\r\n        uint projectId, \r\n        uint claimId,\r\n        GreenNFT greenNFT,\r\n        uint carbonCredits\r\n    );\r\n\r\n}\r\n",
+  "sourcePath": "C:\\Users\\abhil\\OneDrive\\Desktop\\env\\env_blockchain\\tokenized-carbon-credit-marketplace\\smart-contract\\contracts\\commons\\GreenNFTFactoryCommons.sol",
+  "ast": {
+    "absolutePath": "project:/contracts/commons/GreenNFTFactoryCommons.sol",
+    "exportedSymbols": {
+      "GreenNFTFactoryCommons": [
+        5530
+      ]
+    },
+    "id": 5531,
+    "license": null,
+    "nodeType": "SourceUnit",
+    "nodes": [
+      {
+        "id": 5506,
+        "literals": [
+          "solidity",
+          "0.6",
+          ".12"
+        ],
+        "nodeType": "PragmaDirective",
+        "src": "0:23:24"
+      },
+      {
+        "absolutePath": "project:/contracts/GreenNFT.sol",
+        "file": "../GreenNFT.sol",
+        "id": 5508,
+        "nodeType": "ImportDirective",
+        "scope": 5531,
+        "sourceUnit": 3842,
+        "src": "27:43:24",
+        "symbolAliases": [
+          {
+            "foreign": {
+              "argumentTypes": null,
+              "id": 5507,
+              "name": "GreenNFT",
+              "nodeType": "Identifier",
+              "overloadedDeclarations": [],
+              "referencedDeclaration": null,
+              "src": "36:8:24",
+              "typeDescriptions": {
+                "typeIdentifier": null,
+                "typeString": null
+              }
+            },
+            "local": null
+          }
+        ],
+        "unitAlias": ""
+      },
+      {
+        "abstract": false,
+        "baseContracts": [],
+        "contractDependencies": [],
+        "contractKind": "contract",
+        "documentation": null,
+        "fullyImplemented": true,
+        "id": 5530,
+        "linearizedBaseContracts": [
+          5530
+        ],
+        "name": "GreenNFTFactoryCommons",
+        "nodeType": "ContractDefinition",
+        "nodes": [
+          {
+            "anonymous": false,
+            "documentation": {
+              "id": 5509,
+              "nodeType": "StructuredDocumentation",
+              "src": "304:82:24",
+              "text": "---------------------------\n Events\n---------------------------"
+            },
+            "id": 5519,
+            "name": "ClaimAudited",
+            "nodeType": "EventDefinition",
+            "parameters": {
+              "id": 5518,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 5511,
+                  "indexed": false,
+                  "mutability": "mutable",
+                  "name": "projectId",
+                  "nodeType": "VariableDeclaration",
+                  "overrides": null,
+                  "scope": 5519,
+                  "src": "422:14:24",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint256",
+                    "typeString": "uint256"
+                  },
+                  "typeName": {
+                    "id": 5510,
+                    "name": "uint",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "422:4:24",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint256",
+                      "typeString": "uint256"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 5513,
+                  "indexed": false,
+                  "mutability": "mutable",
+                  "name": "claimId",
+                  "nodeType": "VariableDeclaration",
+                  "overrides": null,
+                  "scope": 5519,
+                  "src": "448:12:24",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint256",
+                    "typeString": "uint256"
+                  },
+                  "typeName": {
+                    "id": 5512,
+                    "name": "uint",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "448:4:24",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint256",
+                      "typeString": "uint256"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 5515,
+                  "indexed": false,
+                  "mutability": "mutable",
+                  "name": "co2Reductions",
+                  "nodeType": "VariableDeclaration",
+                  "overrides": null,
+                  "scope": 5519,
+                  "src": "471:18:24",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint256",
+                    "typeString": "uint256"
+                  },
+                  "typeName": {
+                    "id": 5514,
+                    "name": "uint",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "471:4:24",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint256",
+                      "typeString": "uint256"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 5517,
+                  "indexed": false,
+                  "mutability": "mutable",
+                  "name": "referenceDocument",
+                  "nodeType": "VariableDeclaration",
+                  "overrides": null,
+                  "scope": 5519,
+                  "src": "501:24:24",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_string_memory_ptr",
+                    "typeString": "string"
+                  },
+                  "typeName": {
+                    "id": 5516,
+                    "name": "string",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "501:6:24",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_string_storage_ptr",
+                      "typeString": "string"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                }
+              ],
+              "src": "411:121:24"
+            },
+            "src": "392:141:24"
+          },
+          {
+            "anonymous": false,
+            "documentation": null,
+            "id": 5529,
+            "name": "GreenNFTCreated",
+            "nodeType": "EventDefinition",
+            "parameters": {
+              "id": 5528,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 5521,
+                  "indexed": false,
+                  "mutability": "mutable",
+                  "name": "projectId",
+                  "nodeType": "VariableDeclaration",
+                  "overrides": null,
+                  "scope": 5529,
+                  "src": "574:14:24",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint256",
+                    "typeString": "uint256"
+                  },
+                  "typeName": {
+                    "id": 5520,
+                    "name": "uint",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "574:4:24",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint256",
+                      "typeString": "uint256"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 5523,
+                  "indexed": false,
+                  "mutability": "mutable",
+                  "name": "claimId",
+                  "nodeType": "VariableDeclaration",
+                  "overrides": null,
+                  "scope": 5529,
+                  "src": "600:12:24",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint256",
+                    "typeString": "uint256"
+                  },
+                  "typeName": {
+                    "id": 5522,
+                    "name": "uint",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "600:4:24",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint256",
+                      "typeString": "uint256"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 5525,
+                  "indexed": false,
+                  "mutability": "mutable",
+                  "name": "greenNFT",
+                  "nodeType": "VariableDeclaration",
+                  "overrides": null,
+                  "scope": 5529,
+                  "src": "623:17:24",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_contract$_GreenNFT_$3841",
+                    "typeString": "contract GreenNFT"
+                  },
+                  "typeName": {
+                    "contractScope": null,
+                    "id": 5524,
+                    "name": "GreenNFT",
+                    "nodeType": "UserDefinedTypeName",
+                    "referencedDeclaration": 3841,
+                    "src": "623:8:24",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_contract$_GreenNFT_$3841",
+                      "typeString": "contract GreenNFT"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 5527,
+                  "indexed": false,
+                  "mutability": "mutable",
+                  "name": "carbonCredits",
+                  "nodeType": "VariableDeclaration",
+                  "overrides": null,
+                  "scope": 5529,
+                  "src": "651:18:24",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_uint256",
+                    "typeString": "uint256"
+                  },
+                  "typeName": {
+                    "id": 5526,
+                    "name": "uint",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "651:4:24",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_uint256",
+                      "typeString": "uint256"
+                    }
+                  },
+                  "value": null,
+                  "visibility": "internal"
+                }
+              ],
+              "src": "563:113:24"
+            },
+            "src": "541:136:24"
+          }
+        ],
+        "scope": 5531,
+        "src": "76:606:24"
+      }
+    ],
+    "src": "0:684:24"
+  },
+  "legacyAST": {
+    "attributes": {
+      "absolutePath": "project:/contracts/commons/GreenNFTFactoryCommons.sol",
+      "exportedSymbols": {
+        "GreenNFTFactoryCommons": [
+          5530
+        ]
+      },
+      "license": null
+    },
+    "children": [
+      {
+        "attributes": {
+          "literals": [
+            "solidity",
+            "0.6",
+            ".12"
+          ]
+        },
+        "id": 5506,
+        "name": "PragmaDirective",
+        "src": "0:23:24"
+      },
+      {
+        "attributes": {
+          "SourceUnit": 3842,
+          "absolutePath": "project:/contracts/GreenNFT.sol",
+          "file": "../GreenNFT.sol",
+          "scope": 5531,
+          "symbolAliases": [
+            {
+              "foreign": {
+                "attributes": {
+                  "argumentTypes": null,
+                  "overloadedDeclarations": [
+                    null
+                  ],
+                  "referencedDeclaration": null,
+                  "type": null,
+                  "value": "GreenNFT"
+                },
+                "id": 5507,
+                "name": "Identifier",
+                "src": "36:8:24"
+              },
+              "local": null
+            }
+          ],
+          "unitAlias": ""
+        },
+        "id": 5508,
+        "name": "ImportDirective",
+        "src": "27:43:24"
+      },
+      {
+        "attributes": {
+          "abstract": false,
+          "baseContracts": [
+            null
+          ],
+          "contractDependencies": [
+            null
+          ],
+          "contractKind": "contract",
+          "documentation": null,
+          "fullyImplemented": true,
+          "linearizedBaseContracts": [
+            5530
+          ],
+          "name": "GreenNFTFactoryCommons",
+          "scope": 5531
+        },
+        "children": [
+          {
+            "attributes": {
+              "anonymous": false,
+              "name": "ClaimAudited"
+            },
+            "children": [
+              {
+                "attributes": {
+                  "text": "---------------------------\n Events\n---------------------------"
+                },
+                "id": 5509,
+                "name": "StructuredDocumentation",
+                "src": "304:82:24"
+              },
+              {
+                "children": [
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "indexed": false,
+                      "mutability": "mutable",
+                      "name": "projectId",
+                      "overrides": null,
+                      "scope": 5519,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "uint256",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "uint",
+                          "type": "uint256"
+                        },
+                        "id": 5510,
+                        "name": "ElementaryTypeName",
+                        "src": "422:4:24"
+                      }
+                    ],
+                    "id": 5511,
+                    "name": "VariableDeclaration",
+                    "src": "422:14:24"
+                  },
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "indexed": false,
+                      "mutability": "mutable",
+                      "name": "claimId",
+                      "overrides": null,
+                      "scope": 5519,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "uint256",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "uint",
+                          "type": "uint256"
+                        },
+                        "id": 5512,
+                        "name": "ElementaryTypeName",
+                        "src": "448:4:24"
+                      }
+                    ],
+                    "id": 5513,
+                    "name": "VariableDeclaration",
+                    "src": "448:12:24"
+                  },
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "indexed": false,
+                      "mutability": "mutable",
+                      "name": "co2Reductions",
+                      "overrides": null,
+                      "scope": 5519,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "uint256",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "uint",
+                          "type": "uint256"
+                        },
+                        "id": 5514,
+                        "name": "ElementaryTypeName",
+                        "src": "471:4:24"
+                      }
+                    ],
+                    "id": 5515,
+                    "name": "VariableDeclaration",
+                    "src": "471:18:24"
+                  },
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "indexed": false,
+                      "mutability": "mutable",
+                      "name": "referenceDocument",
+                      "overrides": null,
+                      "scope": 5519,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "string",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "string",
+                          "type": "string"
+                        },
+                        "id": 5516,
+                        "name": "ElementaryTypeName",
+                        "src": "501:6:24"
+                      }
+                    ],
+                    "id": 5517,
+                    "name": "VariableDeclaration",
+                    "src": "501:24:24"
+                  }
+                ],
+                "id": 5518,
+                "name": "ParameterList",
+                "src": "411:121:24"
+              }
+            ],
+            "id": 5519,
+            "name": "EventDefinition",
+            "src": "392:141:24"
+          },
+          {
+            "attributes": {
+              "anonymous": false,
+              "documentation": null,
+              "name": "GreenNFTCreated"
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "indexed": false,
+                      "mutability": "mutable",
+                      "name": "projectId",
+                      "overrides": null,
+                      "scope": 5529,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "uint256",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "uint",
+                          "type": "uint256"
+                        },
+                        "id": 5520,
+                        "name": "ElementaryTypeName",
+                        "src": "574:4:24"
+                      }
+                    ],
+                    "id": 5521,
+                    "name": "VariableDeclaration",
+                    "src": "574:14:24"
+                  },
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "indexed": false,
+                      "mutability": "mutable",
+                      "name": "claimId",
+                      "overrides": null,
+                      "scope": 5529,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "uint256",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "uint",
+                          "type": "uint256"
+                        },
+                        "id": 5522,
+                        "name": "ElementaryTypeName",
+                        "src": "600:4:24"
+                      }
+                    ],
+                    "id": 5523,
+                    "name": "VariableDeclaration",
+                    "src": "600:12:24"
+                  },
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "indexed": false,
+                      "mutability": "mutable",
+                      "name": "greenNFT",
+                      "overrides": null,
+                      "scope": 5529,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "contract GreenNFT",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "contractScope": null,
+                          "name": "GreenNFT",
+                          "referencedDeclaration": 3841,
+                          "type": "contract GreenNFT"
+                        },
+                        "id": 5524,
+                        "name": "UserDefinedTypeName",
+                        "src": "623:8:24"
+                      }
+                    ],
+                    "id": 5525,
+                    "name": "VariableDeclaration",
+                    "src": "623:17:24"
+                  },
+                  {
+                    "attributes": {
+                      "constant": false,
+                      "indexed": false,
+                      "mutability": "mutable",
+                      "name": "carbonCredits",
+                      "overrides": null,
+                      "scope": 5529,
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "type": "uint256",
+                      "value": null,
+                      "visibility": "internal"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "uint",
+                          "type": "uint256"
+                        },
+                        "id": 5526,
+                        "name": "ElementaryTypeName",
+                        "src": "651:4:24"
+                      }
+                    ],
+                    "id": 5527,
+                    "name": "VariableDeclaration",
+                    "src": "651:18:24"
+                  }
+                ],
+                "id": 5528,
+                "name": "ParameterList",
+                "src": "563:113:24"
+              }
+            ],
+            "id": 5529,
+            "name": "EventDefinition",
+            "src": "541:136:24"
+          }
+        ],
+        "id": 5530,
+        "name": "ContractDefinition",
+        "src": "76:606:24"
+      }
+    ],
+    "id": 5531,
+    "name": "SourceUnit",
+    "src": "0:684:24"
+  },
+  "compiler": {
+    "name": "solc",
+    "version": "0.6.12+commit.27d51765.Emscripten.clang"
+  },
+  "networks": {},
+  "schemaVersion": "3.4.16",
+  "updatedAt": "2026-01-15T12:52:21.342Z",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "userdoc": {
+    "events": {
+      "ClaimAudited(uint256,uint256,uint256,string)": {
+        "notice": "--------------------------- Events ---------------------------"
+      }
+    },
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  }
+}
